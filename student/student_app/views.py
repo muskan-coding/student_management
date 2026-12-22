@@ -1,0 +1,27 @@
+from django.http import JsonResponse
+from django.views.decorators.http import require_GET
+from .models import Student
+
+@require_GET
+def hello(request):
+    return JsonResponse({"message": "Hello Django!"})
+
+def greeting(request):
+    return JsonResponse({"message": "Hello there! I am Muskan."})
+
+
+@require_GET
+def student_list(request):
+      students = list(Student.objects.order_by("id").values(
+          "id", "name", "age", "course"
+      ))
+      return JsonResponse({"students": students})
+
+@require_GET
+def student_detail(request, student_id):
+      student = Student.objects.filter(id=student_id).values(
+          "id", "name", "age", "course"
+      ).first()
+      if student is None:
+          return JsonResponse({"error": "Student not found"}, status=404)
+      return JsonResponse(student)
