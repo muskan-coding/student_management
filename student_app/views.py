@@ -25,3 +25,6 @@ def student_detail(request, student_id):
       if student is None:
           return JsonResponse({"error": "Student not found"}, status=404)
       return JsonResponse(student)
+
+
+
