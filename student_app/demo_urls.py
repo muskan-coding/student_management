@@ -19,8 +19,8 @@ from django.urls import path
 from .import views
 
 urlpatterns = [
-    path("hello", views.hello, name="hello"),
-    path("greeting", views.greeting, name="greeting"),
+    path("hello/", views.hello, name="hello"),
+    path("greeting/", views.greeting, name="greeting"),
     path("students/", views.student_list, name="student_list"),
     path("students/<int:student_id>/", views.student_detail,
            name="student-detail"),
