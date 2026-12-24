@@ -1,4 +1,6 @@
+import json
 from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET
 from .models import Student
 
@@ -25,3 +27,26 @@ def student_detail(request, student_id):
       if student is None:
           return JsonResponse({"error": "Student not found"}, status=404)
       return JsonResponse(student)
+
+
+@csrf_exempt
+def stu(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        student = Student.objects.create(
+            name=data['name'],
+            age=data['age'],
+            course=data['course']
+        )
+        return JsonResponse({
+            'message': 'Student created successfully!',
+            'id': student.id,
+            'name': student.name,
+            'age': student.age,
+            'course': student.course
+        }, status=201)
+    elif request.method == 'GET':
+        students = Student.objects.all()
+        data = list(students.values())
+        return JsonResponse(data, safe=False)
+    return JsonResponse({'error': 'Method not allowed'}, status=405)

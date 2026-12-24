@@ -24,4 +24,5 @@ urlpatterns = [
     path("students/", views.student_list, name="student_list"),
     path("students/<int:student_id>/", views.student_detail,
            name="student-detail"),
+    path('stu/', views.stu, name='stu'),
 ]
