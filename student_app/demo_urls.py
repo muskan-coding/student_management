@@ -22,6 +22,7 @@ urlpatterns = [
     path("hello/", views.hello, name="hello"),
     path("greeting/", views.greeting, name="greeting"),
     path("students/", views.student_filter, name="student_filter"),
+    path("csrf/", views.csrf_token, name="csrf-token"),
     path("students/<int:student_id>/", views.student_detail,
            name="student-detail"),
     path('stu/', views.stu, name='stu'),
