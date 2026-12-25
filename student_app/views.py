@@ -78,9 +78,22 @@ def student_create(request):
     age = data["age"]
     course = data["course"]
 
-    print(name)
-    print(age)
-    print(course)
+    if age < 0:
+        return JsonResponse(
+            {"error": "Age cannot be negative"},
+            status=400
+        )
+    student = Student.objects.create(
+        name=name,
+        age=age,
+        course=course
+    )
+    response_data = {
+        "id": student.id,
+        "name": student.name,
+        "age": student.age,
+        "course": student.course
+    }
 
     return JsonResponse({
         "message": "Student data received successfully",
