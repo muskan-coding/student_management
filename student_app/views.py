@@ -102,3 +102,70 @@ def student_create(request):
         "course": course
     })
 
+@csrf_exempt
+def student_update(request, student_id):
+
+    student = Student.objects.filter(id=student_id).first()
+
+    if student is None:
+        return JsonResponse({"error": "Student not found"}, status=404)
+
+    if request.method == "PUT":
+        data = json.loads(request.body)
+
+        name = data.get("name")
+        age = data.get("age")
+        course = data.get("course")
+
+        if name is None or age is None or course is None:
+            return JsonResponse({"error": "All fields are required"}, status=400)
+
+        student.name = name
+        student.age = age
+        student.course = course
+
+    elif request.method == "PATCH":
+        data = json.loads(request.body)
+
+        if not data:
+            return JsonResponse({"error": "Empty data"}, status=400)
+
+        if "name" in data:
+            student.name = data["name"]
+
+        if "age" in data:
+            student.age = data["age"]
+
+        if "course" in data:
+            student.course = data["course"]
+
+    else:
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+
+    student.save()
+
+    return JsonResponse({
+        "message": "Student updated successfully",
+        "id": student.id,
+        "name": student.name,
+        "age": student.age,
+        "course": student.course
+    })
+
+
+@csrf_exempt
+def student_delete(request, student_id):
+
+    student = Student.objects.filter(id=student_id).first()
+
+    if student is None:
+        return JsonResponse({"error": "Student not found"}, status=404)
+
+    if request.method == "DELETE":
+        student.delete()
+
+        return JsonResponse({
+            "message": "Student deleted successfully"
+        })
+
+    return JsonResponse({"error": "Method not allowed"}, status=405)
