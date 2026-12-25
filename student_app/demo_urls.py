@@ -21,8 +21,9 @@ from .import views
 urlpatterns = [
     path("hello/", views.hello, name="hello"),
     path("greeting/", views.greeting, name="greeting"),
-    path("students/", views.student_list, name="student_list"),
+    path("students/", views.student_filter, name="student_filter"),
     path("students/<int:student_id>/", views.student_detail,
            name="student-detail"),
     path('stu/', views.stu, name='stu'),
+    path('students/create/', views.student_create, name='student_create'),
 ]

@@ -28,7 +28,6 @@ def student_detail(request, student_id):
           return JsonResponse({"error": "Student not found"}, status=404)
       return JsonResponse(student)
 
-
 @csrf_exempt
 def stu(request):
     if request.method == 'POST':
@@ -50,3 +49,43 @@ def stu(request):
         data = list(students.values())
         return JsonResponse(data, safe=False)
     return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+@csrf_exempt
+def student_filter(request):
+    course = request.GET.get("course", "").strip()
+    name = request.GET.get("name", "").strip()
+    age = request.GET.get("age", "").strip()
+
+    students = Student.objects.order_by("id")
+
+    if course:
+        students = students.filter(course__iexact=course)
+    if name:
+        students = students.filter(name__icontains=name)
+    if age:
+        students = students.filter(age__icontains=age)
+
+    student_data = list(
+        students.values("id", "name", "course", "age")
+    )
+    return JsonResponse({"students": student_data})
+
+
+@csrf_exempt
+def student_create(request):
+    data = json.loads(request.body)
+    name = data["name"]
+    age = data["age"]
+    course = data["course"]
+
+    print(name)
+    print(age)
+    print(course)
+
+    return JsonResponse({
+        "message": "Student data received successfully",
+        "name": name,
+        "age": age,
+        "course": course
+    })
+
