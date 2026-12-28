@@ -18,15 +18,26 @@ from django.contrib import admin
 from django.urls import path
 from .import views
 
+from .views import (
+    ListCreateStudentAPIView,
+    RetrieveUpdateDestroyStudentAPIView,
+)
+
+
 urlpatterns = [
-    path("hello/", views.hello, name="hello"),
-    path("greeting/", views.greeting, name="greeting"),
-    path("students/", views.student_filter, name="student_filter"),
-    path("csrf/", views.csrf_token, name="csrf-token"),
-    path("students/<int:student_id>/", views.student_detail,
-           name="student-detail"),
-    path('stu/', views.stu, name='stu'),
-    path('students/create/', views.student_create, name='student_create'),
-    path("students/<int:student_id>/update/", views.student_update, name="student_update"),
-    path("students/<int:student_id>/delete/", views.student_delete, name="student_delete"),
+    path('students/', ListCreateStudentAPIView.as_view(), name='students-list'),
+    path('students/<int:id>/', RetrieveUpdateDestroyStudentAPIView.as_view(), name='product-retrieve'),
+
+
+
+    # path("hello/", views.hello, name="hello"),
+    # path("greeting/", views.greeting, name="greeting"),
+    # path("students/", views.student_filter, name="student_filter"),
+    # path("csrf/", views.csrf_token, name="csrf-token"),
+    # path("students/<int:student_id>/", views.student_detail,
+    #        name="student-detail"),
+    # path('stu/', views.stu, name='stu'),
+    # path('students/create/', views.student_create, name='student_create'),
+    # path("students/<int:student_id>/update/", views.student_update, name="student_update"),
+    # path("students/<int:student_id>/delete/", views.student_delete, name="student_delete"),
 ]
