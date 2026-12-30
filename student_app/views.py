@@ -3,13 +3,30 @@
 # from django.views.decorators.csrf import csrf_exempt
 # from django.views.decorators.http import require_GET
 # from django.middleware.csrf import get_token
+
 from .models import Student
 from .serializer import StudentSerializer
-
 from rest_framework.generics import(
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView,
 )
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(["GET"])
+def student_list(request):
+      students = Student.objects.all()
+      serializer = StudentSerializer(students, many=True)
+      return Response({"students": serializer.data})
+
+@api_view(["POST"])
+def student_create(request):
+    serializer = StudentSerializer(data=request.data)
+    if serializer.is_valid():
+      student = serializer.save()
+      return Response(serializer.data, status=201)
+    return Response(serializer.errors, status=400)
+
 
 class ListCreateStudentAPIView(ListCreateAPIView):
     queryset = Student.objects.all()

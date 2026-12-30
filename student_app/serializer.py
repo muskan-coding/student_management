@@ -6,3 +6,5 @@ class StudentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Student
         fields = '__all__'
+        # fields = 'name'
+        # fields = 'name', 'course', 'age'

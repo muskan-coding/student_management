@@ -25,8 +25,14 @@ from .views import (
 
 
 urlpatterns = [
-    path('students/', ListCreateStudentAPIView.as_view(), name='students-list'),
-    path('students/<int:id>/', RetrieveUpdateDestroyStudentAPIView.as_view(), name='product-retrieve'),
+
+    path('student_list/', views.student_list, name='student_list'),
+    path('student_create/', views.student_create, name='student-create'),
+
+
+
+    # path('students/', ListCreateStudentAPIView.as_view(), name='students-list'),
+    # path('students/<int:id>/', RetrieveUpdateDestroyStudentAPIView.as_view(), name='product-retrieve'),
 
 
 
