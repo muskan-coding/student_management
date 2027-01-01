@@ -17,17 +17,30 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from .import views
+from .import practice_views
 
-from .views import (
-    ListCreateStudentAPIView,
-    RetrieveUpdateDestroyStudentAPIView,
-)
+# from .views import (
+#     ListCreateStudentAPIView,
+#     RetrieveUpdateDestroyStudentAPIView,
+# )
 
 
 urlpatterns = [
 
-    path('student_list/', views.student_list, name='student_list'),
-    path('student_create/', views.student_create, name='student-create'),
+    path("practice/greeting/", practice_views.greeting),
+    path("practice/echo/", practice_views.echo),
+
+
+    # path("hello/", views.hello, name="hello"),
+    # path("csrf/", views.csrf_token, name="csrf-token"),
+    # path("students/", views.student_list, name="student-list"),
+    # path("students/<int:student_id>/", views.student_detail, name="student-detail"),
+
+
+
+
+    # path('student_list/', views.student_list, name='student_list'),
+    # path('student_create/', views.student_create, name='student-create'),
 
 
 
