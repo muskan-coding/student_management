@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from .import views
 from .import practice_views
+from .import fee_demo
 
 # from .views import (
 #     ListCreateStudentAPIView,
@@ -26,9 +27,22 @@ from .import practice_views
 
 
 urlpatterns = [
-
+    path("hello/", views.hello, name="hello"),
+    path("csrf/", views.csrf_token, name="csrf-token"),
+    path("students/", views.student_list, name="student-list"),
+    path("students/<int:student_id>/", views.student_detail,name="student-detail"),
     path("practice/greeting/", practice_views.greeting),
     path("practice/echo/", practice_views.echo),
+    path("calculate-fee/", fee_demo.calculate_fee),
+    path("practice/booking/", practice_views.check_booking),
+
+
+    # path("practice/booking/", practice_views.check_booking, name="check-booking"),
+
+    # path("calculate_fee/", fee_demo.calculate_fee, name="calcute-fee"),
+
+    # path("practice/greeting/", practice_views.greeting),
+    # path("practice/echo/", practice_views.echo),
 
 
     # path("hello/", views.hello, name="hello"),

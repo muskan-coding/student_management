@@ -23,3 +23,25 @@ def echo(request):
             status=status.HTTP_400_BAD_REQUEST
         )
     return Response({"Recieved" : data})
+
+
+class BookingSerializer(serializers.Serializer):
+    start_day = serializers.IntegerField(min_value=1)
+    end_day = serializers.IntegerField(min_value=1)
+
+    def validate(self, attrs):
+        if attrs["end_day"] < attrs["start_day"]:
+            raise serializers.ValidationError(
+                "END day must not be before start day"
+            )
+        return attrs
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@parser_classes([JSONParser])
+def check_booking(request):
+    serializer = BookingSerializer(data=request.data) 
+    serializer.is_valid(raise_exception=True)
+    data = serializer.validated_data
+    days = data["end_day"] - data["start_day"] + 1
+    return Response({f"Days was for : {days} days"})

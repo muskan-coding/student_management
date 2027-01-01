@@ -1,7 +1,6 @@
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.http import require_GET
-
 from rest_framework import status
 from rest_framework.decorators import (
     api_view, parser_classes, permission_classes,
@@ -9,25 +8,91 @@ from rest_framework.decorators import (
 from rest_framework.parsers import JSONParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-
 from .models import Student
 from .serializer import StudentSerializer
-
 
 @require_GET
 def hello(request):
     return JsonResponse({"message": "Hello Django!"})
 
-
 @require_GET
 def csrf_token(request):
     return JsonResponse({"csrfToken": get_token(request)})
 
+@api_view(["GET", "POST"])
+@permission_classes([AllowAny])
+@parser_classes([JSONParser])
+def student_list(request):
+    if request.method == "GET":
+        rows = Student.objects.order_by("id")
+        course = request.query_params.get("course", "").strip()
+        name = request.query_params.get("name", "").strip()
+        if course:
+            rows = rows.filter(course__iexact=course)
+        if name:
+            rows = rows.filter(name__icontains=name)
+        serializer = StudentSerializer(rows, many=True)
+        return Response({"students": serializer.data})
+    serializer = StudentSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(
+        serializer.data, status=status.HTTP_201_CREATED
+    )
+
+@api_view(["GET", "PUT", "PATCH", "DELETE"])
+@permission_classes([AllowAny])
+@parser_classes([JSONParser])
+def student_detail(request, student_id):
+    student = Student.objects.filter(id=student_id).first()
+    if student is None:
+        return Response(
+            {"error": "Student not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+    if request.method == "GET":
+        return Response(StudentSerializer(student).data)
+    if request.method == "DELETE":
+        student.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    serializer = StudentSerializer(
+        student, data=request.data,
+        partial=(request.method == "PATCH")
+    )
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(serializer.data)
 
 
 
 
 
+
+
+# from django.http import JsonResponse
+# from django.middleware.csrf import get_token
+# from django.views.decorators.http import require_GET
+
+# from rest_framework import status
+# from rest_framework.decorators import (
+#     api_view, parser_classes, permission_classes,
+# )
+# from rest_framework.parsers import JSONParser
+# from rest_framework.permissions import AllowAny
+# from rest_framework.response import Response
+
+# from .models import Student
+# from .practice_serializer import StudentSerializer
+
+
+# @require_GET
+# def hello(request):
+#     return JsonResponse({"message": "Hello Django!"})
+
+
+# @require_GET
+# def csrf_token(request):
+#     return JsonResponse({"csrfToken": get_token(request)})
 
 
 
